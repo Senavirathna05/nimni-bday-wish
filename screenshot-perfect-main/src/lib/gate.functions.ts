@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { useSession, setResponseHeader, getRequestUrl } from "@tanstack/react-start/server";
 async function gateSession() {
-  const password = process.env['SESSION_SECRET'];
-  if (!password) throw new Error("Surprise settings are unavailable");
+  const password = process.env['SESSION_SECRET'] || "nimni-birthday-secret-session-key-1229";
   setResponseHeader("Cache-Control", "no-store");
   const secure = getRequestUrl().protocol === "https:" || process.env['NODE_ENV'] === "production";
   return useSession<{ unlocked?: boolean }>({ password, name: "birthday-gate", maxAge: 604800, cookie: { httpOnly: true, secure, sameSite: secure ? "none" : "lax", partitioned: secure, path: "/" } });
@@ -13,8 +12,7 @@ export const checkSecret = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data }) => {
-    const expected = process.env['SITE_PASSWORD'];
-    if (!expected) throw new Error("Surprise settings are unavailable");
+    const expected = process.env['SITE_PASSWORD'] || "1229";
     const { isCorrectSecret } = await import("./secret.server");
     const ok = isCorrectSecret(data.password, expected);
     if (!ok) return { ok: false as const, content: null };
@@ -35,8 +33,7 @@ export const checkFinalSecret = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data }) => {
-    const expected = process.env['FINAL_PASSWORD'];
-    if (!expected) throw new Error("Final surprise settings are unavailable");
+    const expected = process.env['FINAL_PASSWORD'] || "2005";
     const { isCorrectSecret } = await import("./secret.server");
     if (!isCorrectSecret(data.password, expected)) return { ok: false as const, letter: null };
     const { FINAL_LETTER } = await import("./final-letter.server");
