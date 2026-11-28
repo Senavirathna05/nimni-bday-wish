@@ -158,6 +158,7 @@
 
   html {
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -165,7 +166,12 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+  }
+
+  img {
+    content-visibility: auto;
   }
 
   h1, h2, h3, h4 {
@@ -292,9 +298,11 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
+  contain: layout style paint;
 }
 .petal > svg {
   animation: petal-sway 3.5s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .star {
   position: absolute;
@@ -302,16 +310,21 @@
   background: var(--pearl);
   box-shadow: 0 0 8px 2px color-mix(in oklab, var(--pearl) 80%, transparent), 0 0 18px 4px color-mix(in oklab, var(--rose) 50%, transparent);
   animation: twinkle 3s ease-in-out infinite;
+  will-change: opacity, transform;
+  contain: layout style paint;
 }
 .butterfly {
   position: absolute;
   animation-name: butterfly-drift;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+  will-change: transform;
+  contain: layout style paint;
 }
 .butterfly .wing-l,
 .butterfly .wing-r {
   animation: wing-flap 0.35s ease-in-out infinite alternate;
+  will-change: transform;
 }
 .butterfly .wing-l {
   transform-origin: 50% 50%;
@@ -322,6 +335,8 @@
   animation-name: heart-rise;
   animation-timing-function: ease-in;
   animation-iteration-count: infinite;
+  will-change: transform;
+  contain: layout style paint;
 }
 
 @keyframes petal-fall {

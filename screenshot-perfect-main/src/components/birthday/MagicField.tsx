@@ -21,11 +21,18 @@ type Props = {
   className?: string;
 };
 
-export function MagicField({ petals = 18, stars = 30, butterflies = 3, hearts = 0, seed = 7, className }: Props) {
+export function MagicField({ petals = 12, stars = 20, butterflies = 2, hearts = 0, seed = 7, className }: Props) {
   const items = useMemo(() => {
+    // Reduce particle count on mobile screens automatically
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+    const pCount = isMobile ? Math.ceil(petals * 0.6) : petals;
+    const sCount = isMobile ? Math.ceil(stars * 0.5) : stars;
+    const bCount = isMobile ? Math.min(1, butterflies) : butterflies;
+    const hCount = isMobile ? Math.ceil(hearts * 0.6) : hearts;
+
     const r = seeded(seed);
     return {
-      petals: Array.from({ length: petals }, () => ({
+      petals: Array.from({ length: pCount }, () => ({
         left: r() * 100,
         size: 12 + r() * 18,
         dur: 11 + r() * 12,
@@ -33,21 +40,21 @@ export function MagicField({ petals = 18, stars = 30, butterflies = 3, hearts = 
         drift: (r() - 0.5) * 220,
         tone: r() > 0.35 ? "fill-blush" : r() > 0.5 ? "fill-pearl" : "fill-rose",
       })),
-      stars: Array.from({ length: stars }, () => ({
+      stars: Array.from({ length: sCount }, () => ({
         left: r() * 100,
         top: r() * 100,
         size: 1.5 + r() * 3,
         dur: 2 + r() * 4,
         delay: -r() * 5,
       })),
-      butterflies: Array.from({ length: butterflies }, () => ({
+      butterflies: Array.from({ length: bCount }, () => ({
         left: r() * 60,
         top: 15 + r() * 60,
         size: 26 + r() * 22,
         dur: 18 + r() * 14,
         delay: -r() * 20,
       })),
-      hearts: Array.from({ length: hearts }, () => ({
+      hearts: Array.from({ length: hCount }, () => ({
         left: r() * 100,
         size: 10 + r() * 16,
         dur: 9 + r() * 10,

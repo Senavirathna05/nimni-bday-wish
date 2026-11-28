@@ -242,15 +242,20 @@ function Cake({ blown }: { blown: boolean }) {
 
 export default function Cake3D({ blown }: { blown: boolean }) {
   return (
-    <Canvas camera={{ position: [0, 2.4, 6.2], fov: 38 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
+    <Canvas
+      camera={{ position: [0, 2.4, 6.2], fov: 38 }}
+      dpr={[1, 1.5]}
+      performance={{ min: 0.5 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+    >
       <ambientLight intensity={0.75} />
       <directionalLight position={[4, 6, 5]} intensity={1.4} color="#fff2f6" />
       <directionalLight position={[-5, 3, -4]} intensity={0.5} color="#f8c8dc" />
       <Float speed={1.2} rotationIntensity={0.08} floatIntensity={0.35}>
         <Cake blown={blown} />
       </Float>
-      <Sparkles count={60} scale={[7, 5, 7]} size={3} speed={0.35} color={blown ? C.gold : C.softPink} />
-      <ContactShadows position={[0, -2.0, 0]} opacity={0.35} scale={9} blur={2.6} far={3} color="#c97a98" />
+      <Sparkles count={40} scale={[7, 5, 7]} size={2.5} speed={0.3} color={blown ? C.gold : C.softPink} />
+      <ContactShadows position={[0, -2.0, 0]} opacity={0.3} scale={8} blur={2.2} far={3} color="#c97a98" />
       <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.7} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.1} target={[0, 0.2, 0]} />
     </Canvas>
   );
