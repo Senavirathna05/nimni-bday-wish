@@ -1,0 +1,384 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system: "Sudu Bimmala" — dreamy pink & white, luxury romantic.
+ * All colours are oklch tokens below; components only use semantic classes.
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --font-hand: "Dancing Script", cursive;
+  --font-sinhala: "Noto Serif Sinhala", "Iskoola Pota", serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette */
+  --color-soft-pink: var(--soft-pink);
+  --color-blush: var(--blush);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-pearl: var(--pearl);
+  --color-gold: var(--gold);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-float-slow: float-slow 6s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Brand palette (from the brief) */
+  --soft-pink: oklch(0.87 0.065 350); /* #F8C8DC */
+  --blush: oklch(0.82 0.09 355); /* #F4AFC6 */
+  --rose: oklch(0.79 0.105 355); /* #EFA3BE */
+  --rose-deep: oklch(0.6 0.15 358);
+  --pearl: oklch(1 0 0);
+  --gold: oklch(0.86 0.11 80);
+  --night: oklch(0.24 0.05 345);
+  --night-foreground: oklch(0.98 0.012 355);
+  --paper: oklch(0.985 0.014 75);
+  --ink: oklch(0.38 0.1 355);
+
+  --background: oklch(0.982 0.012 355); /* #FFF5F8 */
+  --foreground: oklch(0.33 0.075 355);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.33 0.075 355);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.33 0.075 355);
+  --primary: oklch(0.64 0.15 358);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.035 352);
+  --secondary-foreground: oklch(0.38 0.09 355);
+  --muted: oklch(0.955 0.022 352);
+  --muted-foreground: oklch(0.52 0.07 355);
+  --accent: oklch(0.87 0.065 350);
+  --accent-foreground: oklch(0.33 0.075 355);
+  --destructive: oklch(0.6 0.2 20);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.04 352);
+  --input: oklch(0.9 0.04 352);
+  --ring: oklch(0.79 0.105 355);
+  --chart-1: oklch(0.79 0.105 355);
+  --chart-2: oklch(0.82 0.09 355);
+  --chart-3: oklch(0.87 0.065 350);
+  --chart-4: oklch(0.86 0.11 80);
+  --chart-5: oklch(0.6 0.15 358);
+  --sidebar: oklch(0.982 0.012 355);
+  --sidebar-foreground: oklch(0.33 0.075 355);
+  --sidebar-primary: oklch(0.64 0.15 358);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.035 352);
+  --sidebar-accent-foreground: oklch(0.33 0.075 355);
+  --sidebar-border: oklch(0.9 0.04 352);
+  --sidebar-ring: oklch(0.79 0.105 355);
+
+  /* Gradients */
+  --gradient-rose: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 55%, var(--blush) 100%);
+  --gradient-dream:
+    radial-gradient(ellipse at 15% 10%, color-mix(in oklab, var(--soft-pink) 85%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, color-mix(in oklab, var(--pearl) 90%, transparent) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, color-mix(in oklab, var(--blush) 70%, transparent) 0%, transparent 60%),
+    linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--soft-pink) 40%, var(--background)) 100%);
+  --gradient-blush: linear-gradient(180deg, var(--background) 0%, color-mix(in oklab, var(--soft-pink) 35%, var(--background)) 50%, var(--background) 100%);
+  --gradient-text: linear-gradient(120deg, var(--rose-deep) 0%, var(--rose) 45%, var(--rose-deep) 100%);
+  --gradient-night: linear-gradient(180deg, color-mix(in oklab, var(--night) 55%, transparent) 0%, color-mix(in oklab, var(--night) 30%, transparent) 45%, color-mix(in oklab, var(--night) 80%, transparent) 100%);
+
+  /* Shadows */
+  --shadow-soft: 0 20px 50px -20px color-mix(in oklab, var(--rose-deep) 35%, transparent);
+  --shadow-glow: 0 10px 40px -8px color-mix(in oklab, var(--rose-deep) 55%, transparent), 0 0 0 1px color-mix(in oklab, var(--pearl) 40%, transparent) inset;
+  --shadow-glow-lg: 0 18px 60px -6px color-mix(in oklab, var(--rose-deep) 70%, transparent), 0 0 0 1px color-mix(in oklab, var(--pearl) 50%, transparent) inset;
+  --shadow-frame: 0 30px 80px -30px color-mix(in oklab, var(--rose-deep) 60%, transparent), 0 0 0 10px var(--pearl), 0 0 0 11px var(--border);
+  /* sRGB counterparts for celestial WebGL materials. */
+  --sky-pink: #efaccb;
+  --sky-pearl: #ffffff;
+  --sky-moon: #fff1fa;
+  --sky-background: linear-gradient(180deg, var(--background), color-mix(in oklab, var(--blush) 55%, var(--pearl)) 45%, var(--background));
+  --sky-star-shadow: 0 0 12px var(--pearl), 0 0 30px var(--rose), 0 0 55px var(--soft-pink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: var(--soft-pink);
+    color: var(--foreground);
+  }
+}
+
+@utility bg-dream {
+  background: var(--gradient-dream);
+}
+@utility bg-blush-fade {
+  background: var(--gradient-blush);
+}
+@utility bg-gradient-rose {
+  background: var(--gradient-rose);
+  background-size: 200% 200%;
+}
+@utility bg-night-veil {
+  background: var(--gradient-night);
+}
+@utility text-gradient-rose {
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 6s linear infinite;
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+@utility shadow-glow-lg {
+  box-shadow: var(--shadow-glow-lg);
+}
+@utility shadow-frame {
+  box-shadow: var(--shadow-frame);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--pearl) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--pearl) 80%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+@utility glass-dark {
+  background: color-mix(in oklab, var(--night) 35%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, var(--pearl) 25%, transparent);
+}
+@utility text-glow {
+  text-shadow: 0 0 24px color-mix(in oklab, var(--rose) 80%, transparent), 0 2px 6px color-mix(in oklab, var(--night) 25%, transparent);
+}
+@utility paper-lines {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0, transparent 2.35rem, color-mix(in oklab, var(--rose) 30%, transparent) 2.35rem, color-mix(in oklab, var(--rose) 30%, transparent) calc(2.35rem + 1px)),
+    radial-gradient(ellipse at 20% 0%, color-mix(in oklab, var(--soft-pink) 35%, transparent), transparent 60%);
+}
+@utility btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--pearl) 55%, transparent) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: btn-sheen 3.2s ease-in-out infinite;
+  }
+}
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+@utility backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Magical particles */
+.love-universe { background: var(--sky-background); min-height: 100svh; }
+.love-sky-backdrop { pointer-events: none; }
+.love-sky-backdrop canvas { touch-action: pan-y; }
+.sky-dust { pointer-events: none; opacity: 0.8; background-image: radial-gradient(circle, var(--pearl) 1px, transparent 2px), radial-gradient(circle, var(--rose) 1px, transparent 2px); background-size: 73px 91px, 139px 157px; background-position: 10px 19px, 41px 52px; }
+.love-constellation { width: min(100%, 660px); aspect-ratio: 1; }
+.love-star-position { width: 64px; height: 80px; margin-left: -32px; margin-top: -32px; }
+.love-star-button { width: 64px; height: 64px; border-radius: 50%; color: var(--pearl); background: transparent; }
+.love-star-button:hover { background: transparent; color: var(--rose-deep); }
+.love-star-button .love-star-icon { width: 33px; height: 33px; fill: var(--pearl); stroke: var(--rose); stroke-width: 1; filter: drop-shadow(0 0 8px var(--pearl)) drop-shadow(0 0 15px var(--rose)); transition: transform 0.4s, fill 0.4s; }
+.love-star-button:hover .love-star-icon { transform: scale(1.2) rotate(15deg); }
+.love-star-discovered .love-star-icon { fill: var(--rose-deep); stroke: var(--pearl); }
+.love-star-number { display: block; text-align: center; font-size: 10px; color: var(--muted-foreground); }
+.love-heart-path { stroke: var(--rose-deep); stroke-width: 0.45; filter: drop-shadow(0 0 1px var(--pearl)) drop-shadow(0 0 2px var(--rose)); }
+.sky-background-thread { stroke: var(--pearl); stroke-width: 0.2; opacity: 0.75; fill: none; }
+.love-heart-center { transform: translate(-50%, -50%); }
+.love-message-space { min-height: 190px; }
+.sky-moon-fallback { position: absolute; right: 8%; top: 20%; font-family: Georgia, serif; font-size: 180px; line-height: 1; color: var(--pearl); text-shadow: var(--sky-star-shadow); }
+@media (max-width: 639px) { .love-constellation { margin-top: 65px; } .love-message-space { min-height: 230px; } }
+.memories-magic {
+  container-type: size;
+}
+.memories-magic .petal {
+  animation-name: memories-petal-fall;
+}
+@keyframes memories-petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 80px), 115cqh, 0) rotate(540deg); opacity: 0; }
+}
+.petal {
+  position: absolute;
+  top: -8%;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.petal > svg {
+  animation: petal-sway 3.5s ease-in-out infinite alternate;
+}
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--pearl);
+  box-shadow: 0 0 8px 2px color-mix(in oklab, var(--pearl) 80%, transparent), 0 0 18px 4px color-mix(in oklab, var(--rose) 50%, transparent);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.butterfly {
+  position: absolute;
+  animation-name: butterfly-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.butterfly .wing-l,
+.butterfly .wing-r {
+  animation: wing-flap 0.35s ease-in-out infinite alternate;
+}
+.butterfly .wing-l {
+  transform-origin: 50% 50%;
+}
+.float-heart {
+  position: absolute;
+  bottom: -10%;
+  animation-name: heart-rise;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 80px), 115vh, 0) rotate(540deg); opacity: 0; }
+}
+@keyframes petal-sway {
+  from { transform: translateX(-14px) rotateY(0deg); }
+  to { transform: translateX(14px) rotateY(160deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes wing-flap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.25); }
+}
+@keyframes butterfly-drift {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  25% { transform: translate(18vw, -12vh) rotate(10deg); }
+  50% { transform: translate(34vw, 4vh) rotate(-6deg); }
+  75% { transform: translate(14vw, 14vh) rotate(8deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
+@keyframes heart-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-115vh) translateX(var(--drift, 30px)) scale(1.1); opacity: 0; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+@keyframes shimmer-text {
+  to { background-position: 200% center; }
+}
+@keyframes btn-sheen {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal, .butterfly, .float-heart { animation-duration: 0s !important; display: none; }
+  html { scroll-behavior: auto; }
+}
+
+.final-letter-card {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--card) 86%, transparent), color-mix(in oklab, var(--soft-pink) 55%, transparent));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--rose-deep) 45%, transparent), 0 0 0 1px color-mix(in oklab, var(--card) 70%, transparent) inset;
+}

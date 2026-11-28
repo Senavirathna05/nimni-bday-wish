@@ -1,0 +1,12 @@
+# Birthday website restoration
+- [x] Restore source and secure surprise gate
+- [x] Restore photo and background assets
+- [x] Verify desktop and mobile surprise interactions
+- [x] Fix surprise unlocking inside the embedded preview
+- [x] Show the password gate on each fresh visit and allow longer welcome reading time
+- [x] Replace the 21-rose garden with the cinematic secret gift, protected message and photo
+- [x] Verify the gift opening and final surprise on desktop and mobile
+- [x] Replace the gift with A Sky Full of Love, five interactive stars and a heart constellation
+- [x] Verify all five discoveries and the final celestial message on desktop and mobile
+- [x] Swap the home-page portrait for the newly uploaded train-window photo
+- [ ] Publish and verify live URL — awaiting user publishing decision
