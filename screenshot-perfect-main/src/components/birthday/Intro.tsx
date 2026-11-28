@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Flower, MagicField } from "./MagicField";
 
 const SCENES = [
@@ -79,10 +77,6 @@ export function Intro({ onDone }: { onDone: () => void }) {
           ))}
         </div>
       </div>
-
-      <Button variant="glass" size="sm" onClick={onDone} className="absolute bottom-8 left-6 z-10 px-4">
-        Skip <ChevronRight />
-      </Button>
     </motion.section>
   );
 }
