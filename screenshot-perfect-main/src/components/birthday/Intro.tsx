@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Flower, MagicField } from "./MagicField";
 
 const SCENES = [
-  { text: "Today is not just another day…", cls: "text-4xl sm:text-6xl italic font-display", hold: 8000 },
-  { text: "Today, the world celebrates someone truly special.", cls: "text-4xl sm:text-6xl font-display", hold: 9000 },
-  { text: "Happy 21st Birthday, Nimni! ♡", cls: "text-6xl sm:text-8xl font-script text-gradient-rose", hold: 10000 },
+  { text: "Today is not just another day…", cls: "text-4xl sm:text-6xl italic font-display", hold: 3200 },
+  { text: "Today, the world celebrates someone truly special.", cls: "text-4xl sm:text-6xl font-display", hold: 3500 },
+  { text: "Happy 21st Birthday, Nimni! ♡", cls: "text-6xl sm:text-8xl font-script text-gradient-rose", hold: 4000 },
 ];
 
 const FLOWERS = [

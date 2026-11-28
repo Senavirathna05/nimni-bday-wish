@@ -12,7 +12,7 @@ export const checkSecret = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data }) => {
-    const expected = process.env['SITE_PASSWORD'] || "1229";
+    const expected = process.env['SITE_PASSWORD'] || "1129";
     const { isCorrectSecret } = await import("./secret.server");
     const ok = isCorrectSecret(data.password, expected);
     if (!ok) return { ok: false as const, content: null };

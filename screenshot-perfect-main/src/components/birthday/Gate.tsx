@@ -40,7 +40,7 @@ export function Gate({ onUnlock }: { onUnlock: (content: BirthdayContent) => voi
       if (ok && content) {
         setUnlocked(true);
         play();
-        unlockTimer.current = setTimeout(() => onUnlock(content), 9000);
+        unlockTimer.current = setTimeout(() => onUnlock(content), 3800);
       } else {
         setError(CUTE_ERRORS[attempts % CUTE_ERRORS.length] ?? null);
         setAttempts((a) => a + 1);

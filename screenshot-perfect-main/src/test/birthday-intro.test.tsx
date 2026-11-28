@@ -11,11 +11,11 @@ describe("Birthday introduction reading time", () => {
     vi.useFakeTimers();
     const onDone = vi.fn();
     render(<Intro onDone={onDone} />);
-    act(() => { vi.advanceTimersByTime(8000); });
+    act(() => { vi.advanceTimersByTime(3200); });
     expect(onDone).not.toHaveBeenCalled();
-    act(() => { vi.advanceTimersByTime(9000); });
+    act(() => { vi.advanceTimersByTime(3500); });
     expect(onDone).not.toHaveBeenCalled();
-    act(() => { vi.advanceTimersByTime(9999); });
+    act(() => { vi.advanceTimersByTime(3999); });
     expect(onDone).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(1); });
     expect(onDone).toHaveBeenCalledTimes(1);
